@@ -1,0 +1,22 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: chicken-shop-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/chicken_shop}
+    username: ${DB_USERNAME:chicken_user}
+    password: ${DB_PASSWORD:change_me_local}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+app:
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:4200}
